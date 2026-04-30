@@ -29,3 +29,13 @@
 
 en:
   hello: "Hello world"
+ja:
+  activerecord:
+    models:
+      schedule: スケジュール
+    attributes:
+      schedule:
+        title: タイトル
+        start_date: 開始日
+        end_date: 終了日
+        memo: メモ
