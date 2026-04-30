@@ -1,0 +1,29 @@
+<div class="container mt-3">
+  <h2>予定詳細</h2>
+
+  <table class="table table-bordered">
+    <tr>
+      <th>タイトル</th>
+      <td><%= @schedule.title %></td>
+    </tr>
+    <tr>
+      <th>開始日</th>
+      <td><%= @schedule.start_date.strftime("%Y/%m/%d") %></td>
+    </tr>
+    <tr>
+      <th>終了日</th>
+      <td><%= @schedule.end_date.strftime("%Y/%m/%d") %></td>
+    </tr>
+    <tr>
+      <th>終日</th>
+      <td><%= @schedule.all_day ? "○" : "" %></td>
+    </tr>
+    <tr>
+      <th>メモ</th>
+      <td><%= @schedule.memo %></td>
+    </tr>
+  </table>
+
+  <%= link_to "編集", edit_schedule_path(@schedule), class: "btn btn-warning" %>
+  <%= link_to "一覧に戻る", schedules_path, class: "btn btn-secondary" %>
+</div>

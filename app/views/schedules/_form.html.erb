@@ -1,0 +1,48 @@
+<div class="form-container">
+
+  <h2 class="form-title"><%= schedule.persisted? ? "予定編集" : "予定新規作成" %></h2>
+
+  <% if schedule.errors.any? %>
+    <div class="error-box">
+      <ul>
+        <% schedule.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: schedule, local: true do |f| %>
+
+    <div class="form-group">
+      <%= f.label :title, "タイトル" %>
+      <%= f.text_field :title, class: "form-control" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :start_date, "開始日" %>
+      <%= f.date_field :start_date, class: "form-control" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :end_date, "終了日" %>
+      <%= f.date_field :end_date, class: "form-control" %>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <%= f.check_box :all_day %>
+      <%= f.label :all_day, "終日" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :memo, "メモ" %>
+      <%= f.text_area :memo, rows: 4, class: "form-control" %>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit "保存", class: "btn-primary" %>
+    </div>
+
+  <% end %>
+
+</div>
